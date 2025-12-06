@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Logistics - Company Info</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset some default styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f0f4f8;
+      color: #333;
+      line-height: 1.6;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    p {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    form {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    form:hover {
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    h3 {
+      margin-top: 25px;
+      margin-bottom: 10px;
+      color: #34495e;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 5px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 500;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      transition: border 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #3498db;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      border: none;
+      background-color: #3498db;
+      color: white;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    /* Responsive grid for pickup and delivery */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Welcome to Our Logistics Service</h1>
+  <p>Fill in your company info and load details. Then provide pickup and delivery locations.</p>
+
+  <form action="/save_company" method="POST">
+    <label>Company Name:</label>
+    <input name="company_name" required>
+
+    <label>Company Description (short):</label>
+    <textarea name="company_description" rows="3"></textarea>
+
+    <label>Type of Load (e.g., industrial machinery, bricks, liquids):</label>
+    <input name="type_of_load">
+
+    <div class="grid">
+      <div>
+        <h3>Pickup Details</h3>
+        <label>City:</label>
+        <input name="pickup_city" required>
+        <label>Street:</label>
+        <input name="pickup_street" required>
+      </div>
+      <div>
+        <h3>Delivery Details</h3>
+        <label>City:</label>
+        <input name="delivery_city" required>
+        <label>Street:</label>
+        <input name="delivery_street" required>
+        <label>Distance (km):</label>
+        <input type="number" step="0.1" name="distance_km" required>
+      </div>
+    </div>
+
+    <h3>Contact Person</h3>
+    <label>Manager Name:</label>
+    <input name="manager_name" required>
+    <label>Manager Phone:</label>
+    <input name="manager_phone" required>
+    <label>Manager Telegram Chat ID:</label>
+<input name="manager_chat_id" required>
+
+
+    <button type="submit">Next: Add Products</button>
+  </form>
+
+</body>
+</html>
+
+</html>
+
+
